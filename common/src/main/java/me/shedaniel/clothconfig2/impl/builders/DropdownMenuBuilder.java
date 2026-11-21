@@ -184,7 +184,7 @@ public class DropdownMenuBuilder<T> extends FieldBuilder<T, DropdownBoxEntry<T>,
                     textFieldWidget.setWidth(width - 4 - 20);
                     textFieldWidget.setEditable(getParent().isEditable());
                     textFieldWidget.setTextColor(getPreferredTextColor());
-                    textFieldWidget.extractRenderState(graphics, mouseX, mouseY, delta);
+                    textFieldWidget.extractRenderState(graphics);
                     ItemStack stack = hasConfigError() ? new ItemStack(Items.BARRIER) : new ItemStack(BuiltInRegistries.ITEM.getValue(getValue()));
                     graphics.item(stack, x + width - 18, y + 2);
                 }
@@ -200,7 +200,7 @@ public class DropdownMenuBuilder<T> extends FieldBuilder<T, DropdownBoxEntry<T>,
                     textFieldWidget.setWidth(width - 4 - 20);
                     textFieldWidget.setEditable(getParent().isEditable());
                     textFieldWidget.setTextColor(getPreferredTextColor());
-                    textFieldWidget.extractRenderState(graphics, mouseX, mouseY, delta);
+                    textFieldWidget.extractRenderState(graphics);
                     ItemStack stack = hasConfigError() ? new ItemStack(Items.BARRIER) : new ItemStack(BuiltInRegistries.BLOCK.getValue(getValue()));
                     graphics.item(stack, x + width - 18, y + 2);
                 }
@@ -216,7 +216,7 @@ public class DropdownMenuBuilder<T> extends FieldBuilder<T, DropdownBoxEntry<T>,
                     textFieldWidget.setWidth(width - 4 - 20);
                     textFieldWidget.setEditable(getParent().isEditable());
                     textFieldWidget.setTextColor(getPreferredTextColor());
-                    textFieldWidget.extractRenderState(graphics, mouseX, mouseY, delta);
+                    textFieldWidget.extractRenderState(graphics);
                     ItemStack stack = hasConfigError() ? new ItemStack(Items.BARRIER) : new ItemStack(getValue());
                     graphics.item(stack, x + width - 18, y + 2);
                 }
@@ -232,7 +232,7 @@ public class DropdownMenuBuilder<T> extends FieldBuilder<T, DropdownBoxEntry<T>,
                     textFieldWidget.setWidth(width - 4 - 20);
                     textFieldWidget.setEditable(getParent().isEditable());
                     textFieldWidget.setTextColor(getPreferredTextColor());
-                    textFieldWidget.extractRenderState(graphics, mouseX, mouseY, delta);
+                    textFieldWidget.extractRenderState(graphics);
                     ItemStack stack = hasConfigError() ? new ItemStack(Items.BARRIER) : new ItemStack(getValue());
                     graphics.item(stack, x + width - 18, y + 2);
                 }

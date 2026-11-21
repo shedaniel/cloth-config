@@ -73,7 +73,7 @@ public class ColorEntry extends TextFieldListEntry<Integer> {
         } else {
             this.colorDisplayWidget.setX(textFieldWidget.getX() - 23);
         }
-        colorDisplayWidget.extractRenderState(graphics, mouseX, mouseY, delta);
+        colorDisplayWidget.extractRenderState(graphics);
     }
     
     @Override

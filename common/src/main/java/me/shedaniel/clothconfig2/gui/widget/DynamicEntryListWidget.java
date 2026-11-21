@@ -28,6 +28,7 @@ import me.shedaniel.clothconfig2.api.TickableWidget;
 import me.shedaniel.math.Rectangle;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.AbstractContainerEventHandler;
 import net.minecraft.client.gui.components.events.GuiEventListener;
@@ -39,7 +40,6 @@ import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -278,11 +278,14 @@ public abstract class DynamicEntryListWidget<E extends DynamicEntryListWidget.En
     
     @Deprecated
     protected void renderBackBackground(GuiGraphicsExtractor graphics) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, Objects.requireNonNullElse(this.backgroundLocation, Screen.MENU_BACKGROUND), this.left, this.top, this.right, this.bottom, this.width, this.bottom - this.top, this.width, this.bottom - this.top, 32, 32, 0xFF202020);
+        graphics.blit(GuiPipeline.TEXTURED, Objects.requireNonNullElse(this.backgroundLocation, Screen.MENU_BACKGROUND), this.left, this.top, this.right, this.bottom, this.width, this.bottom - this.top, this.width, this.bottom - this.top, 32, 32, 0xFF202020);
     }
     
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float delta = graphics.partialTicks();
         this.totalTicks += delta;
         if (this.totalTicks >= 1.0f) {
             this.totalTicks = this.totalTicks % 1.0f;
@@ -302,8 +305,8 @@ public abstract class DynamicEntryListWidget<E extends DynamicEntryListWidget.En
         graphics.disableScissor();
         this.renderHoleBackground(graphics, 0, this.top, 255, 255);
         this.renderHoleBackground(graphics, this.bottom, this.height, 255, 255);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, Screen.HEADER_SEPARATOR, this.left, this.top - 2, 0.0F, 0.0F, this.width, 2, 32, 2);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, Screen.FOOTER_SEPARATOR, this.left, this.bottom, 0.0F, 0.0F, this.width, 2, 32, 2);
+        graphics.blit(GuiPipeline.TEXTURED, Screen.HEADER_SEPARATOR, this.left, this.top - 2, 0.0F, 0.0F, this.width, 2, 32, 2);
+        graphics.blit(GuiPipeline.TEXTURED, Screen.FOOTER_SEPARATOR, this.left, this.bottom, 0.0F, 0.0F, this.width, 2, 32, 2);
         
         int maxScroll = this.getMaxScroll();
         renderScrollBar(graphics, maxScroll, scrollbarPosition, int_4);
@@ -314,14 +317,14 @@ public abstract class DynamicEntryListWidget<E extends DynamicEntryListWidget.En
     protected void renderScrollBar(GuiGraphicsExtractor graphics, int maxScroll, int scrollbarPositionMinX, int scrollbarPositionMaxX) {
         if (maxScroll > 0) {
             int height = ((this.bottom - this.top) * (this.bottom - this.top)) / this.getMaxScrollPosition();
-            height = Mth.clamp(height, 32, this.bottom - this.top - 8);
+            height = Math.min(Math.max(height, 32), this.bottom - this.top - 8);
             int minY = (int) this.getScroll() * (this.bottom - this.top - height) / maxScroll + this.top;
             if (minY < this.top) {
                 minY = this.top;
             }
             
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SCROLLER_BACKGROUND_SPRITE, scrollbarPositionMinX, this.top, scrollbarPositionMaxX - scrollbarPositionMinX, this.bottom - this.top);
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SCROLLER_SPRITE, scrollbarPositionMinX, minY, 6, height);
+            graphics.blitSprite(GuiPipeline.TEXTURED, SCROLLER_BACKGROUND_SPRITE, scrollbarPositionMinX, this.top, scrollbarPositionMaxX - scrollbarPositionMinX, this.bottom - this.top);
+            graphics.blitSprite(GuiPipeline.TEXTURED, SCROLLER_SPRITE, scrollbarPositionMinX, minY, 6, height);
         }
     }
     
@@ -364,7 +367,7 @@ public abstract class DynamicEntryListWidget<E extends DynamicEntryListWidget.En
     }
     
     public void capYPosition(double double_1) {
-        this.scroll = Mth.clamp(double_1, 0.0F, this.getMaxScroll());
+        this.scroll = Math.clamp(double_1, 0.0D, Math.max(0, this.getMaxScroll()));
     }
     
     protected int getMaxScroll() {
@@ -483,7 +486,7 @@ public abstract class DynamicEntryListWidget<E extends DynamicEntryListWidget.En
             } else {
                 double double_5 = Math.max(1, this.getMaxScroll());
                 int int_2 = this.bottom - this.top;
-                int int_3 = Mth.clamp((int) ((float) (int_2 * int_2) / (float) this.getMaxScrollPosition()), 32, int_2 - 8);
+                int int_3 = Math.min(Math.max((int) ((float) (int_2 * int_2) / (float) this.getMaxScrollPosition()), 32), int_2 - 8);
                 double double_6 = Math.max(1.0D, double_5 / (double) (int_2 - int_3));
                 this.capYPosition(this.getScroll() + deltaY * double_6);
             }
@@ -526,7 +529,7 @@ public abstract class DynamicEntryListWidget<E extends DynamicEntryListWidget.En
             return;
         }
         int selected = children.indexOf(this.getSelectedItem());
-        int index = Mth.clamp(selected + shift, 0, this.getItemCount() - 1);
+        int index = Math.min(Math.max(selected + shift, 0), this.getItemCount() - 1);
         E item = this.getItem(index);
         this.selectItem(item);
         this.ensureVisible(item);
@@ -594,7 +597,7 @@ public abstract class DynamicEntryListWidget<E extends DynamicEntryListWidget.En
     
     protected void renderHoleBackground(GuiGraphicsExtractor graphics, int y1, int y2, int alpha1, int alpha2) {
         if (backgroundLocation != null) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, this.backgroundLocation, this.left, y1, this.right, y2, this.width, y2 - y1, this.width, y2 - y1,32, 32, 0xFF404040);
+            graphics.blit(GuiPipeline.TEXTURED, this.backgroundLocation, this.left, y1, this.right, y2, this.width, y2 - y1, this.width, y2 - y1,32, 32, 0xFF404040);
         }
     }
     

@@ -99,7 +99,7 @@ public class LongSliderEntry extends TooltipListEntry<Long> {
     
     @Deprecated
     public void setValue(long value) {
-        sliderWidget.setValue((Mth.clamp(value, minimum, maximum) - minimum) / (double) Math.abs(maximum - minimum));
+        sliderWidget.setValue((Math.min(Math.max(value, minimum), maximum) - minimum) / (double) Math.abs(maximum - minimum));
         this.value.set(Math.min(Math.max(value, minimum), maximum));
         sliderWidget.updateMessage();
     }
@@ -153,8 +153,8 @@ public class LongSliderEntry extends TooltipListEntry<Long> {
             this.sliderWidget.setX(x + entryWidth - 150);
         }
         this.sliderWidget.setWidth(150 - resetButton.getWidth() - 2);
-        resetButton.extractRenderState(graphics, mouseX, mouseY, delta);
-        sliderWidget.extractRenderState(graphics, mouseX, mouseY, delta);
+        resetButton.extractRenderState(graphics);
+        sliderWidget.extractRenderState(graphics);
     }
     
     private class Slider extends AbstractSliderButton {
