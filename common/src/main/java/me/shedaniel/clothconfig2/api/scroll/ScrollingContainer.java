@@ -34,7 +34,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
-import net.minecraft.util.Mth;
 
 public abstract class ScrollingContainer {
     public static final Identifier SCROLLER_SPRITE = Identifier.withDefaultNamespace("widget/scroller");
