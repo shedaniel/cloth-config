@@ -30,7 +30,6 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 
 import java.util.*;
 
@@ -108,10 +107,10 @@ public class SearchFieldEntry extends AbstractConfigListEntry<Object> {
     
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int index, int y, int x, int entryWidth, int entryHeight, int mouseX, int mouseY, boolean isHovered, float delta) {
-        this.editBox.setWidth(Mth.clamp(entryWidth - 10, 0, 500));
+        this.editBox.setWidth(Math.clamp(entryWidth - 10, 0, 500));
         this.editBox.setX(x + entryWidth / 2 - this.editBox.getWidth() / 2);
         this.editBox.setY(y + entryHeight / 2 - 9);
-        this.editBox.extractRenderState(graphics, mouseX, mouseY, delta);
+        this.editBox.extractRenderState(graphics);
         if (this.editBox.getValue().isEmpty()) {
             this.editBox.setSuggestion("Search...");
         } else {

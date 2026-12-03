@@ -31,7 +31,6 @@ import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import org.jetbrains.annotations.ApiStatus;
 
 import java.util.List;
@@ -99,7 +98,7 @@ public class IntegerSliderEntry extends TooltipListEntry<Integer> {
     
     @Deprecated
     public void setValue(int value) {
-        sliderWidget.setValue((Mth.clamp(value, minimum, maximum) - minimum) / (double) Math.abs(maximum - minimum));
+        sliderWidget.setValue((Math.min(Math.max(value, minimum), maximum) - minimum) / (double) Math.abs(maximum - minimum));
         this.value.set(Math.min(Math.max(value, minimum), maximum));
         sliderWidget.updateMessage();
     }
@@ -153,8 +152,8 @@ public class IntegerSliderEntry extends TooltipListEntry<Integer> {
             this.sliderWidget.setX(x + entryWidth - 150);
         }
         this.sliderWidget.setWidth(150 - resetButton.getWidth() - 2);
-        resetButton.extractRenderState(graphics, mouseX, mouseY, delta);
-        sliderWidget.extractRenderState(graphics, mouseX, mouseY, delta);
+        resetButton.extractRenderState(graphics);
+        sliderWidget.extractRenderState(graphics);
     }
     
     private class Slider extends AbstractSliderButton {

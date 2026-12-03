@@ -24,6 +24,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.gui.narration.NarrationTrigger;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
@@ -72,9 +73,9 @@ public abstract class AbstractTextFieldListListEntry<T, C extends AbstractTextFi
             
             widget = new EditBox(Minecraft.getInstance().font, 0, 0, 100, 18, Component.empty()) {
                 @Override
-                public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+                public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
                     setFocused(isSelected);
-                    super.extractWidgetRenderState(graphics, mouseX, mouseY, delta);
+                    super.extractWidgetRenderState(graphics);
                 }
 
                 @Override
@@ -128,7 +129,7 @@ public abstract class AbstractTextFieldListListEntry<T, C extends AbstractTextFi
             widget.setX(x);
             widget.setY(y + 1);
             widget.setEditable(listListEntry.isEditable());
-            widget.extractRenderState(graphics, mouseX, mouseY, delta);
+            widget.extractRenderState(graphics);
             isHovered = widget.isMouseOver(mouseX, mouseY);
             if (isSelected && listListEntry.isEditable())
                 graphics.fill(x, y + 12, x + entryWidth - 12, y + 13, getConfigError().isPresent() ? 0xffff5555 : 0xffe0e0e0);
@@ -140,8 +141,8 @@ public abstract class AbstractTextFieldListListEntry<T, C extends AbstractTextFi
         }
     
         @Override
-        public NarrationPriority narrationPriority() {
-            return isSelected ? NarrationPriority.FOCUSED : isHovered ? NarrationPriority.HOVERED : NarrationPriority.NONE;
+        public NarrationPriority narrationPriority(NarrationTrigger trigger) {
+            return NarrationPriority.of(isSelected, isHovered, trigger);
         }
     
         @Override

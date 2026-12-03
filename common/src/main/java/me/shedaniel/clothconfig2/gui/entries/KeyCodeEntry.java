@@ -134,8 +134,8 @@ public class KeyCodeEntry extends TooltipListEntry<ModifierKeyCode> {
             this.buttonWidget.setX(x + entryWidth - 150);
         }
         this.buttonWidget.setWidth(150 - resetButton.getWidth() - 2);
-        resetButton.extractRenderState(graphics, mouseX, mouseY, delta);
-        buttonWidget.extractRenderState(graphics, mouseX, mouseY, delta);
+        resetButton.extractRenderState(graphics);
+        buttonWidget.extractRenderState(graphics);
     }
     
     @Override
