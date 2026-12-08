@@ -1,7 +1,7 @@
 modLoader = "javafml"
 loaderVersion = "[1,)"
 issueTrackerURL = "https://github.com/architectury/ClothConfig/issues/"
-displayURL = "https://www.curseforge.com/minecraft/mc-mods/cloth-config-forge/"
+displayURL = "https://www.curseforge.com/minecraft/mc-mods/cloth-config/"
 iconFile = "icon.png"
 authors = "shedaniel"
 license = "GNU LGPLv3"

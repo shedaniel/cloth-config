@@ -27,9 +27,9 @@ import me.shedaniel.clothconfig2.api.Modifier;
 import net.neoforged.fml.*;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 
-public class ClothConfigForgeDemo {
+public class ClothConfigNeoForgeDemo {
     public static void registerModsPage() {
-        ModLoadingContext.get().registerExtensionPoint(IConfigScreenFactory.class, () -> (container, parent) -> {
+        ModLoadingContext.get().registerExtensionPoint(IConfigScreenFactory.class, () -> (_, parent) -> {
             if (RenderSystem.isOnRenderThread() && Modifier.current().hasShift()) return AutoConfigClient.getConfigScreen(ExampleConfig.class, parent).get();
             return ClothConfigDemo.getConfigBuilderWithDemo().setParentScreen(parent).build();
         });
