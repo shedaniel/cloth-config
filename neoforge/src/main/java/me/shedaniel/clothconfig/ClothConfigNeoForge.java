@@ -28,15 +28,15 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLEnvironment;
 
 @Mod(ClothConfigInitializer.MOD_ID)
-public class ClothConfigForge {
-    public ClothConfigForge() {
+public class ClothConfigNeoForge {
+    public ClothConfigNeoForge() {
         AutoConfig.register(
                 ExampleConfig.class,
                 PartitioningSerializer.wrap(DummyConfigSerializer::new)
         );
         
         if (FMLEnvironment.getDist().isClient()) {
-            ClothConfigForgeDemo.registerModsPage();
+            ClothConfigNeoForgeDemo.registerModsPage();
         }
     }
 }
