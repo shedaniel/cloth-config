@@ -51,6 +51,7 @@ import net.minecraft.util.Mth;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.lwjgl.glfw.GLFW;
 
 import java.util.*;
 import java.util.function.Consumer;
@@ -120,6 +121,14 @@ public class DropdownBoxEntry<T> extends TooltipListEntry<T> {
         selectionElement.topRenderer.isSelected = isSelected;
         selectionElement.menu.isSelected = isSelected;
     }
+
+    @Override
+    public void setFocused(@Nullable GuiEventListener listener) {
+        super.setFocused(listener);
+        if (listener != selectionElement) {
+            updateSelected(false);
+        }
+    }
     
     @NotNull
     public ImmutableList<T> getSelections() {
@@ -169,6 +178,36 @@ public class DropdownBoxEntry<T> extends TooltipListEntry<T> {
     @Override
     public boolean mouseScrolled(double double_1, double double_2, double double_3) {
         return selectionElement.mouseScrolled(double_1, double_2, double_3);
+    }
+
+    @Override
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        boolean expanded = getMorePossibleHeight() >= 0;
+        boolean clickedSelection = expanded && (selectionElement.bounds.contains(mouseX, mouseY)
+                || selectionElement.menu.children().stream().anyMatch(cell -> cell.isMouseOver(mouseX, mouseY)));
+        if (expanded && !selectionElement.isMouseOver(mouseX, mouseY)) {
+            closeMenu();
+        }
+
+        boolean handled = super.mouseClicked(mouseX, mouseY, button);
+        if (handled && clickedSelection) {
+            closeMenu();
+        }
+        return handled;
+    }
+
+    @Override
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (getMorePossibleHeight() >= 0 && keyCode == GLFW.GLFW_KEY_ESCAPE) {
+            closeMenu();
+            return true;
+        }
+        return super.keyPressed(keyCode, scanCode, modifiers);
+    }
+
+    private void closeMenu() {
+        updateSelected(false);
+        super.setFocused(null);
     }
     
     public static class SelectionElement<R> extends AbstractContainerEventHandler implements Renderable {
