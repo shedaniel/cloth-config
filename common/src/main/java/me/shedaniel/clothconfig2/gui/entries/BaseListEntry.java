@@ -147,7 +147,7 @@ public abstract class BaseListEntry<T, C extends BaseListCell, SELF extends Base
     
     @Override
     public boolean isRequiresRestart() {
-        return cells.stream().anyMatch(BaseListCell::isRequiresRestart);
+        return super.isRequiresRestart() || cells.stream().anyMatch(BaseListCell::isRequiresRestart);
     }
     
     @Override
