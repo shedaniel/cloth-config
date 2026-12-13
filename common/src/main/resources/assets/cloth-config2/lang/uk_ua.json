@@ -14,8 +14,8 @@
     "text.cloth-config.error.not_valid_number_double": "Недопустиме число! (Довге, рухома кома)",
     "text.cloth-config.error.too_large": "Занадто велике! (Макс.: %d)",
     "text.cloth-config.error.too_small": "Занадто мале! (Мін.: %d)",
-    "text.cloth-config.error.color.no_alpha_allowed": "Альфа не дозволено!",
-    "text.cloth-config.error.color.invalid_alpha": "Недійсне значення альфа!",
+    "text.cloth-config.error.color.no_alpha_allowed": "Прозорість не дозволено!",
+    "text.cloth-config.error.color.invalid_alpha": "Недійсне значення прозорости!",
     "text.cloth-config.error.color.invalid_red": "Недійсне значення червоного!",
     "text.cloth-config.error.color.invalid_green": "Недійсне значення зеленого!",
     "text.cloth-config.error.color.invalid_blue": "Недійсне значення синього!",
@@ -26,6 +26,8 @@
     "text.cloth-config.error_cannot_save": "Не вдалося зберегти",
     "text.cloth-config.reset_value": "Скинути",
     "text.cloth.reset_value": "Скинути",
+    "text.cloth-config.search": "Пошук…",
+    "text.cloth-config.value": "Значення: %s",
     "text.cloth-config.restart_required": "Потрібен перезапуск",
     "text.cloth-config.restart_required_sub": "Один з параметрів потребує перезапуску гри. Продовжити?",
     "text.cloth-config.exit_minecraft": "Закрити Minecraft",
@@ -48,5 +50,7 @@
     "text.cloth-config.testing.1": "Якщо ви бажаєте скористатися %1$s, можете переглянути %2$s. Ви також можете %3$s",
     "text.cloth-config.testing.2": "вікі Cloth Config",
     "text.cloth-config.testing.3": "натиснути тут, щоб відкрити файл налаштувань Minecraft просто так.",
-    "modmenu.descriptionTranslation.cloth-config": "API для екрана налаштувань"
+    "modmenu.descriptionTranslation.cloth-config": "API для екрана налаштувань.",
+    "fml.menu.mods.info.description.cloth-config": "API для екрана налаштувань.",
+    "neoforge.screen.mods.info.description.cloth-config": "API для екрана налаштувань."
 }
