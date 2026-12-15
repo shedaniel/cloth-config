@@ -833,7 +833,7 @@ public class DropdownBoxEntry<T> extends TooltipListEntry<T> {
         public Optional<Component> getError() {
             if (toObjectFunction.apply(textFieldWidget.getValue()) != null)
                 return Optional.empty();
-            return Optional.of(Component.literal("Invalid Value!"));
+            return Optional.of(Component.translatable("text.cloth-config.error.invalid_value"));
         }
         
         @Override

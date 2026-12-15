@@ -85,8 +85,13 @@ public class ClothConfigDemo {
             }
         }
     
-        enum DependencyDemoEnum {
-            EXCELLENT, GOOD, OKAY, BAD, HORRIBLE
+        enum DependencyDemoEnum implements SelectionListEntry.Translatable {
+            EXCELLENT, GOOD, OKAY, BAD, HORRIBLE;
+
+            @Override
+            public String getKey() {
+                return "text.cloth-config.demo.enum." + name().toLowerCase(Locale.ROOT);
+            }
         }
         
         ConfigBuilder builder = ConfigBuilder.create().setTitle(Component.translatable("title.cloth-config.config"));
@@ -94,34 +99,34 @@ public class ClothConfigDemo {
         builder.setGlobalizedExpanded(false);
         ConfigEntryBuilder entryBuilder = builder.entryBuilder();
         ConfigCategory testing = builder.getOrCreateCategory(Component.translatable("category.cloth-config.testing"));
-        testing.addEntry(entryBuilder.startKeyCodeField(Component.literal("Cool Key"), InputConstants.UNKNOWN).setDefaultValue(InputConstants.UNKNOWN).build());
-        testing.addEntry(entryBuilder.startModifierKeyCodeField(Component.literal("Cool Modifier Key"), ModifierKeyCode.of(InputConstants.Type.KEYBOARD.getOrCreate(InputConstants.KEY_O), Modifier.of(false, true, false))).setDefaultValue(ModifierKeyCode.of(InputConstants.Type.KEYBOARD.getOrCreate(InputConstants.KEY_O), Modifier.of(false, true, false))).build());
-        testing.addEntry(entryBuilder.startDoubleList(Component.literal("A list of Doubles"), Arrays.asList(1d, 2d, 3d)).setDefaultValue(Arrays.asList(1d, 2d, 3d)).build());
-        testing.addEntry(entryBuilder.startLongList(Component.literal("A list of Longs"), Arrays.asList(1L, 2L, 3L)).setDefaultValue(Arrays.asList(1L, 2L, 3L)).setInsertButtonEnabled(false).build());
-        testing.addEntry(entryBuilder.startStrList(Component.literal("A list of Strings"), Arrays.asList("abc", "xyz")).setTooltip(Component.literal("Yes this is some beautiful tooltip\nOh and this is the second line!")).setDefaultValue(Arrays.asList("abc", "xyz")).build());
-        SubCategoryBuilder colors = entryBuilder.startSubCategory(Component.literal("Colors")).setExpanded(true);
-        colors.add(entryBuilder.startColorField(Component.literal("A color field"), 0x00ffff).setDefaultValue(0x00ffff).build());
-        colors.add(entryBuilder.startColorField(Component.literal("An alpha color field"), 0xff00ffff).setDefaultValue(0xff00ffff).setAlphaMode(true).build());
-        colors.add(entryBuilder.startColorField(Component.literal("An alpha color field"), 0xffffffff).setDefaultValue(0xffff0000).setAlphaMode(true).build());
+        testing.addEntry(entryBuilder.startKeyCodeField(Component.translatable("text.cloth-config.demo.key"), InputConstants.UNKNOWN).setDefaultValue(InputConstants.UNKNOWN).build());
+        testing.addEntry(entryBuilder.startModifierKeyCodeField(Component.translatable("text.cloth-config.demo.modifier_key"), ModifierKeyCode.of(InputConstants.Type.KEYBOARD.getOrCreate(InputConstants.KEY_O), Modifier.of(false, true, false))).setDefaultValue(ModifierKeyCode.of(InputConstants.Type.KEYBOARD.getOrCreate(InputConstants.KEY_O), Modifier.of(false, true, false))).build());
+        testing.addEntry(entryBuilder.startDoubleList(Component.translatable("text.cloth-config.demo.double_list"), Arrays.asList(1d, 2d, 3d)).setDefaultValue(Arrays.asList(1d, 2d, 3d)).build());
+        testing.addEntry(entryBuilder.startLongList(Component.translatable("text.cloth-config.demo.long_list"), Arrays.asList(1L, 2L, 3L)).setDefaultValue(Arrays.asList(1L, 2L, 3L)).setInsertButtonEnabled(false).build());
+        testing.addEntry(entryBuilder.startStrList(Component.translatable("text.cloth-config.demo.string_list"), Arrays.asList("abc", "xyz")).setTooltip(Component.translatable("text.cloth-config.demo.string_list.tooltip")).setDefaultValue(Arrays.asList("abc", "xyz")).build());
+        SubCategoryBuilder colors = entryBuilder.startSubCategory(Component.translatable("text.cloth-config.demo.colors")).setExpanded(true);
+        colors.add(entryBuilder.startColorField(Component.translatable("text.cloth-config.demo.color_field"), 0x00ffff).setDefaultValue(0x00ffff).build());
+        colors.add(entryBuilder.startColorField(Component.translatable("text.cloth-config.demo.alpha_color_field"), 0xff00ffff).setDefaultValue(0xff00ffff).setAlphaMode(true).build());
+        colors.add(entryBuilder.startColorField(Component.translatable("text.cloth-config.demo.alpha_color_field"), 0xffffffff).setDefaultValue(0xffff0000).setAlphaMode(true).build());
         if (Minecraft.getInstance().level != null) {
-            colors.add(entryBuilder.startDropdownMenu(Component.literal("lol apple"), DropdownMenuBuilder.TopCellElementBuilder.ofItemObject(Items.APPLE), DropdownMenuBuilder.CellCreatorBuilder.ofItemObject()).setDefaultValue(Items.APPLE).setSelections(BuiltInRegistries.ITEM.stream().sorted(Comparator.comparing(Item::toString)).collect(Collectors.toCollection(LinkedHashSet::new))).setSaveConsumer(item -> System.out.println("save this " + item)).build());
-            colors.add(entryBuilder.startDropdownMenu(Component.literal("lol apple"), DropdownMenuBuilder.TopCellElementBuilder.ofItemObject(Items.APPLE), DropdownMenuBuilder.CellCreatorBuilder.ofItemObject()).setDefaultValue(Items.APPLE).setSelections(BuiltInRegistries.ITEM.stream().sorted(Comparator.comparing(Item::toString)).collect(Collectors.toCollection(LinkedHashSet::new))).setSaveConsumer(item -> System.out.println("save this " + item)).build());
-            colors.add(entryBuilder.startDropdownMenu(Component.literal("lol apple"), DropdownMenuBuilder.TopCellElementBuilder.ofItemObject(Items.APPLE), DropdownMenuBuilder.CellCreatorBuilder.ofItemObject()).setDefaultValue(Items.APPLE).setSelections(BuiltInRegistries.ITEM.stream().sorted(Comparator.comparing(Item::toString)).collect(Collectors.toCollection(LinkedHashSet::new))).setSaveConsumer(item -> System.out.println("save this " + item)).build());
-            colors.add(entryBuilder.startDropdownMenu(Component.literal("lol apple"), DropdownMenuBuilder.TopCellElementBuilder.ofItemObject(Items.APPLE), DropdownMenuBuilder.CellCreatorBuilder.ofItemObject()).setDefaultValue(Items.APPLE).setSelections(BuiltInRegistries.ITEM.stream().sorted(Comparator.comparing(Item::toString)).collect(Collectors.toCollection(LinkedHashSet::new))).setSaveConsumer(item -> System.out.println("save this " + item)).build());
-            colors.add(entryBuilder.startDropdownMenu(Component.literal("lol apple"), DropdownMenuBuilder.TopCellElementBuilder.ofItemObject(Items.APPLE), DropdownMenuBuilder.CellCreatorBuilder.ofItemObject()).setDefaultValue(Items.APPLE).setSelections(BuiltInRegistries.ITEM.stream().sorted(Comparator.comparing(Item::toString)).collect(Collectors.toCollection(LinkedHashSet::new))).setSaveConsumer(item -> System.out.println("save this " + item)).build());
-            SubCategoryBuilder innerColors = entryBuilder.startSubCategory(Component.literal("Inner Colors")).setExpanded(true);
-            innerColors.add(entryBuilder.startDropdownMenu(Component.literal("lol apple"), DropdownMenuBuilder.TopCellElementBuilder.ofItemObject(Items.APPLE), DropdownMenuBuilder.CellCreatorBuilder.ofItemObject()).setDefaultValue(Items.APPLE).setSelections(BuiltInRegistries.ITEM.stream().sorted(Comparator.comparing(Item::toString)).collect(Collectors.toCollection(LinkedHashSet::new))).setSaveConsumer(item -> System.out.println("save this " + item)).build());
-            innerColors.add(entryBuilder.startDropdownMenu(Component.literal("lol apple"), DropdownMenuBuilder.TopCellElementBuilder.ofItemObject(Items.APPLE), DropdownMenuBuilder.CellCreatorBuilder.ofItemObject()).setDefaultValue(Items.APPLE).setSelections(BuiltInRegistries.ITEM.stream().sorted(Comparator.comparing(Item::toString)).collect(Collectors.toCollection(LinkedHashSet::new))).setSaveConsumer(item -> System.out.println("save this " + item)).build());
-            innerColors.add(entryBuilder.startDropdownMenu(Component.literal("lol apple"), DropdownMenuBuilder.TopCellElementBuilder.ofItemObject(Items.APPLE), DropdownMenuBuilder.CellCreatorBuilder.ofItemObject()).setDefaultValue(Items.APPLE).setSelections(BuiltInRegistries.ITEM.stream().sorted(Comparator.comparing(Item::toString)).collect(Collectors.toCollection(LinkedHashSet::new))).setSaveConsumer(item -> System.out.println("save this " + item)).build());
-            SubCategoryBuilder innerInnerColors = entryBuilder.startSubCategory(Component.literal("Inner Inner Colors")).setExpanded(true);
-            innerInnerColors.add(entryBuilder.startDropdownMenu(Component.literal("lol apple"), DropdownMenuBuilder.TopCellElementBuilder.ofItemObject(Items.APPLE), DropdownMenuBuilder.CellCreatorBuilder.ofItemObject()).setDefaultValue(Items.APPLE).setSelections(BuiltInRegistries.ITEM.stream().sorted(Comparator.comparing(Item::toString)).collect(Collectors.toCollection(LinkedHashSet::new))).setSaveConsumer(item -> System.out.println("save this " + item)).build());
-            innerInnerColors.add(entryBuilder.startDropdownMenu(Component.literal("lol apple"), DropdownMenuBuilder.TopCellElementBuilder.ofItemObject(Items.APPLE), DropdownMenuBuilder.CellCreatorBuilder.ofItemObject()).setDefaultValue(Items.APPLE).setSelections(BuiltInRegistries.ITEM.stream().sorted(Comparator.comparing(Item::toString)).collect(Collectors.toCollection(LinkedHashSet::new))).setSaveConsumer(item -> System.out.println("save this " + item)).build());
-            innerInnerColors.add(entryBuilder.startDropdownMenu(Component.literal("lol apple"), DropdownMenuBuilder.TopCellElementBuilder.ofItemObject(Items.APPLE), DropdownMenuBuilder.CellCreatorBuilder.ofItemObject()).setDefaultValue(Items.APPLE).setSelections(BuiltInRegistries.ITEM.stream().sorted(Comparator.comparing(Item::toString)).collect(Collectors.toCollection(LinkedHashSet::new))).setSaveConsumer(item -> System.out.println("save this " + item)).build());
+            colors.add(entryBuilder.startDropdownMenu(Component.translatable("text.cloth-config.demo.lol_apple"), DropdownMenuBuilder.TopCellElementBuilder.ofItemObject(Items.APPLE), DropdownMenuBuilder.CellCreatorBuilder.ofItemObject()).setDefaultValue(Items.APPLE).setSelections(BuiltInRegistries.ITEM.stream().sorted(Comparator.comparing(Item::toString)).collect(Collectors.toCollection(LinkedHashSet::new))).setSaveConsumer(item -> System.out.println("save this " + item)).build());
+            colors.add(entryBuilder.startDropdownMenu(Component.translatable("text.cloth-config.demo.lol_apple"), DropdownMenuBuilder.TopCellElementBuilder.ofItemObject(Items.APPLE), DropdownMenuBuilder.CellCreatorBuilder.ofItemObject()).setDefaultValue(Items.APPLE).setSelections(BuiltInRegistries.ITEM.stream().sorted(Comparator.comparing(Item::toString)).collect(Collectors.toCollection(LinkedHashSet::new))).setSaveConsumer(item -> System.out.println("save this " + item)).build());
+            colors.add(entryBuilder.startDropdownMenu(Component.translatable("text.cloth-config.demo.lol_apple"), DropdownMenuBuilder.TopCellElementBuilder.ofItemObject(Items.APPLE), DropdownMenuBuilder.CellCreatorBuilder.ofItemObject()).setDefaultValue(Items.APPLE).setSelections(BuiltInRegistries.ITEM.stream().sorted(Comparator.comparing(Item::toString)).collect(Collectors.toCollection(LinkedHashSet::new))).setSaveConsumer(item -> System.out.println("save this " + item)).build());
+            colors.add(entryBuilder.startDropdownMenu(Component.translatable("text.cloth-config.demo.lol_apple"), DropdownMenuBuilder.TopCellElementBuilder.ofItemObject(Items.APPLE), DropdownMenuBuilder.CellCreatorBuilder.ofItemObject()).setDefaultValue(Items.APPLE).setSelections(BuiltInRegistries.ITEM.stream().sorted(Comparator.comparing(Item::toString)).collect(Collectors.toCollection(LinkedHashSet::new))).setSaveConsumer(item -> System.out.println("save this " + item)).build());
+            colors.add(entryBuilder.startDropdownMenu(Component.translatable("text.cloth-config.demo.lol_apple"), DropdownMenuBuilder.TopCellElementBuilder.ofItemObject(Items.APPLE), DropdownMenuBuilder.CellCreatorBuilder.ofItemObject()).setDefaultValue(Items.APPLE).setSelections(BuiltInRegistries.ITEM.stream().sorted(Comparator.comparing(Item::toString)).collect(Collectors.toCollection(LinkedHashSet::new))).setSaveConsumer(item -> System.out.println("save this " + item)).build());
+            SubCategoryBuilder innerColors = entryBuilder.startSubCategory(Component.translatable("text.cloth-config.demo.inner_colors")).setExpanded(true);
+            innerColors.add(entryBuilder.startDropdownMenu(Component.translatable("text.cloth-config.demo.lol_apple"), DropdownMenuBuilder.TopCellElementBuilder.ofItemObject(Items.APPLE), DropdownMenuBuilder.CellCreatorBuilder.ofItemObject()).setDefaultValue(Items.APPLE).setSelections(BuiltInRegistries.ITEM.stream().sorted(Comparator.comparing(Item::toString)).collect(Collectors.toCollection(LinkedHashSet::new))).setSaveConsumer(item -> System.out.println("save this " + item)).build());
+            innerColors.add(entryBuilder.startDropdownMenu(Component.translatable("text.cloth-config.demo.lol_apple"), DropdownMenuBuilder.TopCellElementBuilder.ofItemObject(Items.APPLE), DropdownMenuBuilder.CellCreatorBuilder.ofItemObject()).setDefaultValue(Items.APPLE).setSelections(BuiltInRegistries.ITEM.stream().sorted(Comparator.comparing(Item::toString)).collect(Collectors.toCollection(LinkedHashSet::new))).setSaveConsumer(item -> System.out.println("save this " + item)).build());
+            innerColors.add(entryBuilder.startDropdownMenu(Component.translatable("text.cloth-config.demo.lol_apple"), DropdownMenuBuilder.TopCellElementBuilder.ofItemObject(Items.APPLE), DropdownMenuBuilder.CellCreatorBuilder.ofItemObject()).setDefaultValue(Items.APPLE).setSelections(BuiltInRegistries.ITEM.stream().sorted(Comparator.comparing(Item::toString)).collect(Collectors.toCollection(LinkedHashSet::new))).setSaveConsumer(item -> System.out.println("save this " + item)).build());
+            SubCategoryBuilder innerInnerColors = entryBuilder.startSubCategory(Component.translatable("text.cloth-config.demo.inner_inner_colors")).setExpanded(true);
+            innerInnerColors.add(entryBuilder.startDropdownMenu(Component.translatable("text.cloth-config.demo.lol_apple"), DropdownMenuBuilder.TopCellElementBuilder.ofItemObject(Items.APPLE), DropdownMenuBuilder.CellCreatorBuilder.ofItemObject()).setDefaultValue(Items.APPLE).setSelections(BuiltInRegistries.ITEM.stream().sorted(Comparator.comparing(Item::toString)).collect(Collectors.toCollection(LinkedHashSet::new))).setSaveConsumer(item -> System.out.println("save this " + item)).build());
+            innerInnerColors.add(entryBuilder.startDropdownMenu(Component.translatable("text.cloth-config.demo.lol_apple"), DropdownMenuBuilder.TopCellElementBuilder.ofItemObject(Items.APPLE), DropdownMenuBuilder.CellCreatorBuilder.ofItemObject()).setDefaultValue(Items.APPLE).setSelections(BuiltInRegistries.ITEM.stream().sorted(Comparator.comparing(Item::toString)).collect(Collectors.toCollection(LinkedHashSet::new))).setSaveConsumer(item -> System.out.println("save this " + item)).build());
+            innerInnerColors.add(entryBuilder.startDropdownMenu(Component.translatable("text.cloth-config.demo.lol_apple"), DropdownMenuBuilder.TopCellElementBuilder.ofItemObject(Items.APPLE), DropdownMenuBuilder.CellCreatorBuilder.ofItemObject()).setDefaultValue(Items.APPLE).setSelections(BuiltInRegistries.ITEM.stream().sorted(Comparator.comparing(Item::toString)).collect(Collectors.toCollection(LinkedHashSet::new))).setSaveConsumer(item -> System.out.println("save this " + item)).build());
             innerColors.add(innerInnerColors.build());
             colors.add(innerColors.build());
         }
         testing.addEntry(colors.build());
-        testing.addEntry(entryBuilder.startDropdownMenu(Component.literal("Suggestion Random Int"), DropdownMenuBuilder.TopCellElementBuilder.of(10,
+        testing.addEntry(entryBuilder.startDropdownMenu(Component.translatable("text.cloth-config.demo.suggestion_random_int"), DropdownMenuBuilder.TopCellElementBuilder.of(10,
                 s -> {
                     try {
                         return Integer.parseInt(s);
@@ -130,7 +135,7 @@ public class ClothConfigDemo {
                     }
                     return null;
                 })).setDefaultValue(10).setSelections(Lists.newArrayList(1, 2, 3, 4, 5, 6, 7, 8, 9, 10)).build());
-        testing.addEntry(entryBuilder.startDropdownMenu(Component.literal("Selection Random Int"), DropdownMenuBuilder.TopCellElementBuilder.of(10,
+        testing.addEntry(entryBuilder.startDropdownMenu(Component.translatable("text.cloth-config.demo.selection_random_int"), DropdownMenuBuilder.TopCellElementBuilder.of(10,
                 s -> {
                     try {
                         return Integer.parseInt(s);
@@ -140,7 +145,7 @@ public class ClothConfigDemo {
                     return null;
                 })).setDefaultValue(5).setSuggestionMode(false).setSelections(Lists.newArrayList(1, 2, 3, 4, 5, 6, 7, 8, 9, 10)).build());
         testing.addEntry(new NestedListListEntry<Pair<Integer, Integer>, MultiElementListEntry<Pair<Integer, Integer>>>(
-                Component.literal("Nice"),
+                Component.translatable("text.cloth-config.demo.nice"),
                 Lists.newArrayList(new Pair<>(10, 10), new Pair<>(20, 40)),
                 false,
                 Optional::empty,
@@ -152,56 +157,56 @@ public class ClothConfigDemo {
                 (elem, nestedListListEntry) -> {
                     if (elem == null) {
                         Pair<Integer, Integer> newDefaultElemValue = new Pair<>(10, 10);
-                        return new MultiElementListEntry<>(Component.literal("Pair"), newDefaultElemValue,
-                                Lists.newArrayList(entryBuilder.startIntField(Component.literal("Left"), newDefaultElemValue.getLeft()).setDefaultValue(10).build(),
-                                        entryBuilder.startIntField(Component.literal("Right"), newDefaultElemValue.getRight()).setDefaultValue(10).build()),
+                        return new MultiElementListEntry<>(Component.translatable("text.cloth-config.demo.pair"), newDefaultElemValue,
+                                Lists.newArrayList(entryBuilder.startIntField(Component.translatable("text.cloth-config.demo.left"), newDefaultElemValue.getLeft()).setDefaultValue(10).build(),
+                                        entryBuilder.startIntField(Component.translatable("text.cloth-config.demo.right"), newDefaultElemValue.getRight()).setDefaultValue(10).build()),
                                 true);
                     } else {
-                        return new MultiElementListEntry<>(Component.literal("Pair"), elem,
-                                Lists.newArrayList(entryBuilder.startIntField(Component.literal("Left"), elem.getLeft()).setDefaultValue(10).build(),
-                                        entryBuilder.startIntField(Component.literal("Right"), elem.getRight()).setDefaultValue(10).build()),
+                        return new MultiElementListEntry<>(Component.translatable("text.cloth-config.demo.pair"), elem,
+                                Lists.newArrayList(entryBuilder.startIntField(Component.translatable("text.cloth-config.demo.left"), elem.getLeft()).setDefaultValue(10).build(),
+                                        entryBuilder.startIntField(Component.translatable("text.cloth-config.demo.right"), elem.getRight()).setDefaultValue(10).build()),
                                 true);
                     }
                 }
         ));
         
-        SubCategoryBuilder depends = entryBuilder.startSubCategory(Component.literal("Dependencies")).setExpanded(true);
-        BooleanListEntry dependency = entryBuilder.startBooleanToggle(Component.literal("A cool toggle"), false).setTooltip(Component.literal("Toggle me...")).build();
+        SubCategoryBuilder depends = entryBuilder.startSubCategory(Component.translatable("text.cloth-config.demo.dependencies")).setExpanded(true);
+        BooleanListEntry dependency = entryBuilder.startBooleanToggle(Component.translatable("text.cloth-config.demo.cool_toggle"), false).setTooltip(Component.translatable("text.cloth-config.demo.cool_toggle.tooltip")).build();
         depends.add(dependency);
         Collection<BooleanListEntry> toggles = new LinkedList<>();
-        toggles.add(entryBuilder.startBooleanToggle(Component.literal("I only work when cool is toggled..."), true)
+        toggles.add(entryBuilder.startBooleanToggle(Component.translatable("text.cloth-config.demo.requirement.work_when_cool"), true)
                 .setRequirement(Requirement.isTrue(dependency)).build());
-        toggles.add(entryBuilder.startBooleanToggle(Component.literal("I only appear when cool is toggled..."), true)
+        toggles.add(entryBuilder.startBooleanToggle(Component.translatable("text.cloth-config.demo.requirement.appear_when_cool"), true)
                 .setDisplayRequirement(Requirement.isTrue(dependency)).build());
         depends.addAll(toggles);
-        depends.add(entryBuilder.startBooleanToggle(Component.literal("I only work when cool matches both of these toggles ^^"), true)
+        depends.add(entryBuilder.startBooleanToggle(Component.translatable("text.cloth-config.demo.requirement.work_when_both"), true)
                 .setRequirement(Requirement.all(
                         toggles.stream()
                                 .map(toggle -> Requirement.matches(dependency, toggle))
                                 .toArray(Requirement[]::new)))
                 .build());
-        SubCategoryBuilder dependantSub = entryBuilder.startSubCategory(Component.literal("Sub-categories can have requirements too..."))
+        SubCategoryBuilder dependantSub = entryBuilder.startSubCategory(Component.translatable("text.cloth-config.demo.requirement.subcategory"))
                 .setRequirement(Requirement.isTrue(dependency));
-        dependantSub.add(entryBuilder.startTextDescription(Component.literal("This sub category depends on Cool being toggled")).build());
-        dependantSub.add(entryBuilder.startBooleanToggle(Component.literal("Example entry"), true).build());
-        dependantSub.add(entryBuilder.startBooleanToggle(Component.literal("Another example..."), true).build());
+        dependantSub.add(entryBuilder.startTextDescription(Component.translatable("text.cloth-config.demo.requirement.subcategory.description")).build());
+        dependantSub.add(entryBuilder.startBooleanToggle(Component.translatable("text.cloth-config.demo.example_entry"), true).build());
+        dependantSub.add(entryBuilder.startBooleanToggle(Component.translatable("text.cloth-config.demo.another_example"), true).build());
         depends.add(dependantSub.build());
-        depends.add(entryBuilder.startLongList(Component.literal("Even lists!"), Arrays.asList(1L, 2L, 3L)).setDefaultValue(Arrays.asList(1L, 2L, 3L))
+        depends.add(entryBuilder.startLongList(Component.translatable("text.cloth-config.demo.even_lists"), Arrays.asList(1L, 2L, 3L)).setDefaultValue(Arrays.asList(1L, 2L, 3L))
                 .setRequirement(Requirement.isTrue(dependency)).build());
-        EnumListEntry<DependencyDemoEnum> enumDependency = entryBuilder.startEnumSelector(Component.literal("Select a good or bad option"), DependencyDemoEnum.class, DependencyDemoEnum.OKAY).build();
+        EnumListEntry<DependencyDemoEnum> enumDependency = entryBuilder.startEnumSelector(Component.translatable("text.cloth-config.demo.enum_selector"), DependencyDemoEnum.class, DependencyDemoEnum.OKAY).build();
         depends.add(enumDependency);
-        IntegerSliderEntry intDependency = entryBuilder.startIntSlider(Component.literal("Select something big or small"), 50, -100, 100).build();
+        IntegerSliderEntry intDependency = entryBuilder.startIntSlider(Component.translatable("text.cloth-config.demo.int_slider"), 50, -100, 100).build();
         depends.add(intDependency);
-        depends.add(entryBuilder.startBooleanToggle(Component.literal("I only work when a good option is chosen..."), true).setTooltip(Component.literal("Select good or better above"))
+        depends.add(entryBuilder.startBooleanToggle(Component.translatable("text.cloth-config.demo.requirement.work_when_good"), true).setTooltip(Component.translatable("text.cloth-config.demo.requirement.select_good_tooltip"))
                 .setRequirement(Requirement.isValue(enumDependency, DependencyDemoEnum.EXCELLENT, DependencyDemoEnum.GOOD))
                 .build());
-        depends.add(entryBuilder.startBooleanToggle(Component.literal("I need a good option AND a cool toggle!"), true).setTooltip(Component.literal("Select good or better and also toggle cool"))
+        depends.add(entryBuilder.startBooleanToggle(Component.translatable("text.cloth-config.demo.requirement.need_good_and_cool"), true).setTooltip(Component.translatable("text.cloth-config.demo.requirement.need_good_and_cool_tooltip"))
                 .setRequirement(Requirement.all(
                         Requirement.isTrue(dependency),
                         Requirement.isValue(enumDependency, DependencyDemoEnum.EXCELLENT, DependencyDemoEnum.GOOD)))
                 .build());
-        depends.add(entryBuilder.startBooleanToggle(Component.literal("I only work when numbers are extreme!"), true)
-                .setTooltip(Component.literal("Move the slider..."))
+        depends.add(entryBuilder.startBooleanToggle(Component.translatable("text.cloth-config.demo.requirement.work_when_extreme"), true)
+                .setTooltip(Component.translatable("text.cloth-config.demo.requirement.move_slider_tooltip"))
                 .setRequirement(Requirement.any(
                         () -> intDependency.getValue() < -70,
                         () -> intDependency.getValue() > 70))
