@@ -31,6 +31,7 @@ import net.fabricmc.api.Environment;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import org.apache.logging.log4j.LogManager;
 
 import java.lang.reflect.Field;
 import java.util.Arrays;
@@ -92,9 +93,21 @@ public class ConfigScreenProvider<T extends ConfigData> implements Supplier<Scre
         
         String i18n = i18nFunction.apply(manager);
         
-        ConfigBuilder builder = ConfigBuilder.create().setParentScreen(parent).setTitle(Component.translatable(String.format("%s.title", i18n))).setSavingRunnable(manager::save);
-        
         Class<T> configClass = manager.getConfigClass();
+        
+        ConfigBuilder builder = ConfigBuilder.create()
+                .setParentScreen(parent)
+                .setTitle(Component.translatable(String.format("%s.title", i18n)))
+                .setSavingRunnable(() -> {
+                    try {
+                        config.validatePostLoad();
+                    } catch (ConfigData.ValidationException e) {
+                        LogManager.getLogger().error("Failed to validate config '{}', reverting!", configClass, e);
+                        manager.load();
+                        return;
+                    }
+                    manager.save();
+                });
         
         if (configClass.isAnnotationPresent(Config.Gui.Background.class)) {
             String bg = configClass.getAnnotation(Config.Gui.Background.class).value();
